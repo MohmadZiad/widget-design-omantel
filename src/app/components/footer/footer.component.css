@@ -1,0 +1,12 @@
+:host {
+    background: var(--footer-background-color);
+}
+
+.send-button {
+    color: var(--primary-light-color);
+}
+
+.message-input {
+    flex: 1;
+    box-shadow: 0 1px 10px #0000001a;
+}

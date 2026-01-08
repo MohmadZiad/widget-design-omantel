@@ -1,0 +1,52 @@
+.layout {
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+    gap: 8px;
+
+    &.right {
+        justify-content: end;
+    }
+
+    &.left {
+        justify-content: start;
+    }
+
+    .logo {
+        height: 22px;
+    }
+
+    .time {
+        font: normal 400 10px Poppins;
+        color: var(--time-color);
+    }
+
+    .text-container {
+        box-shadow: 0 2px 7px #0000001a;
+
+        &.highlighted {
+            background: var(--primary-light-color);
+
+            .text {
+                color: white;
+            }
+        }
+
+        .text {
+            font: normal 400 12px Poppins;
+            color: var(--text-color);
+            white-space: pre-wrap;
+        }
+
+        .feedback {
+            display: flex;
+            gap: 0;
+            margin-top: 3px;
+            margin-bottom: -15px;
+
+            mat-icon {
+                font-size: 14px;
+            }
+        }
+    }
+}

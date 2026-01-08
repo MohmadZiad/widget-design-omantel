@@ -1,0 +1,61 @@
+@if (message().sender === SenderType.User) {
+    <div class="layout right">
+        <span class="time"
+            >{{ message().time.getHours().toString().padStart(2, '0') }}:{{
+                message().time.getMinutes().toString().padStart(2, '0')
+            }}</span
+        >
+        <mat-card class="text-container highlighted">
+            <mat-card-content>
+                <span class="text">{{ message().text }}</span>
+            </mat-card-content>
+        </mat-card>
+    </div>
+}
+
+@if (message().sender === SenderType.Bot) {
+    <div class="layout left">
+        <img class="logo" src="/assets/images/omantel-logo-removedbg.png" alt="logo" />
+        <mat-card class="text-container">
+            <mat-card-content>
+                @if (message().status === MessageStatusType.Received) {
+                    <span class="text">{{ message().text }}</span>
+                    <div class="feedback">
+                        <button mat-icon-button (click)="thumbUp()">
+                            @if (rating() === MessageRatingType.ThumbUp) {
+                                <mat-icon>thumb_up</mat-icon>
+                            } @else {
+                                <mat-icon>thumb_up_off_alt</mat-icon>
+                            }
+                        </button>
+                        <button mat-icon-button (click)="thumbDown()">
+                            @if (rating() === MessageRatingType.ThumbDown) {
+                                <mat-icon>thumb_down</mat-icon>
+                            } @else {
+                                <mat-icon>thumb_down_off_alt</mat-icon>
+                            }
+                        </button>
+                        <button mat-icon-button (click)="report()">
+                            @if (isReported()) {
+                                <mat-icon>flag</mat-icon>
+                            } @else {
+                                <mat-icon>outlined_flag</mat-icon>
+                            }
+                        </button>
+                    </div>
+                } @else if (message().status === MessageStatusType.Pending) {
+                    <app-typing-indicator></app-typing-indicator>
+                } @else {
+                    <span class="text">Oops, something went wrong...</span>
+                }
+            </mat-card-content>
+        </mat-card>
+        @if (message().status === MessageStatusType.Received) {
+            <span class="time"
+                >{{ message().time.getHours().toString().padStart(2, '0') }}:{{
+                    message().time.getMinutes().toString().padStart(2, '0')
+                }}</span
+            >
+        }
+    </div>
+}

@@ -1,0 +1,28 @@
+@use '@angular/material' as mat;
+
+@import 'fonts.css';
+
+html {
+    --primary-color: #2f0ffb;
+    --primary-light-color: #ff8742;
+    --header-color: linear-gradient(135deg, #2f0ffb, #ff8742);
+    --secondary-color: #656565;
+    --time-color: rgba(0, 0, 0, .3);
+    --text-color: #4d575e;
+    --footer-background-color: #fff5f0;
+
+    color-scheme: light;
+    @include mat.theme((
+        typography: 'Poppins',
+    ));
+}
+
+input.app-input {
+    height: 38px;
+    box-sizing: border-box;
+    border-radius: 5px;
+    border: none;
+    padding: 5px 5px 5px 10px;
+    outline: none;
+    font: normal 400 12px Poppins;
+}

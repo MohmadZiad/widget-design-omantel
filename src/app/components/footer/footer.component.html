@@ -1,0 +1,6 @@
+<mat-toolbar>
+    <input class="app-input message-input" [(ngModel)]="userInput" placeholder="Type your message..." (keyup.enter)="onEnter()" />
+    <button class="send-button" mat-mini-fab (click)="onClick()">
+        <mat-icon>send</mat-icon>
+    </button>
+</mat-toolbar>
